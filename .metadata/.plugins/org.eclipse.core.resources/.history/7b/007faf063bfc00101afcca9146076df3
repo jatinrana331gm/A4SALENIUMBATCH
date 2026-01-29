@@ -1,0 +1,9 @@
+package Popups;
+
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Notifications {
+	ChromeDriver driver = new ChromeDriver();
+	driver.manage().window().maximize();
+}
+}

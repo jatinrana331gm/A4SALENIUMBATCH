@@ -1,0 +1,8 @@
+package Xpath;
+
+public class xpath {
+
+}
+
+
+//div[@class='slick-slide slick-active slick-current']/following-sibling::div[@class='slick-slide slick-cloned']/descendant::p[text()='NIFTY 50']/following-sibling

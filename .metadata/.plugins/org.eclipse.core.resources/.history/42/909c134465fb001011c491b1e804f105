@@ -1,0 +1,43 @@
+package FlipkartTestingAll;
+
+import java.time.Duration;
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Amazon3 {
+	public static void main(String[] args) {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		
+		driver.get("https://www.amazon.in/");
+		
+		driver.findElement(By.id("twotabsearchtextbox")).sendKeys("iphone",Keys.ENTER);
+		driver.findElement(By.xpath("//span[contains(text() ,'iPhone 16 Pro 12')]")).click();
+		String parentsession = driver.getWindowHandle();
+		Set<String> allsession = driver.getWindowHandles();
+		
+		for(String ids:allsession)
+		{
+			if(!ids.equals(parentsession))
+			{
+				driver.switchTo().window(ids);
+			}
+		}
+		WebElement productTitle = driver.findElement(By.id("productTitle"));
+		String productText=productTitle.getText();
+		
+		WebElement productPrice = driver.findElement(By.xpath("//span[@id='productTitle']/ancestor::div[@class='centerColAlign']/descendant::span[text()='1,09,900']"));
+		String productPriceText=productPrice.getText();
+		
+		String producttitle = driver.getTitle();
+		System.out.println(producttitle);
+		
+		driver.close();
+	}
+}

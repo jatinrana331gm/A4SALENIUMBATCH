@@ -1,0 +1,31 @@
+package FlipkartTestingAll;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Amazon1 {
+	public static void main(String[] args) throws InterruptedException {
+
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://www.amazon.in/");
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+		// Search iPhone
+		driver.findElement(By.id("twotabsearchtextbox")).sendKeys("iphones", Keys.ENTER);
+
+		// Click first iPhone product
+		WebElement product = driver.findElement(By.xpath("(//span[contains(text(),'iPhone')])[1]"));
+		product.click();
+
+		// Add to Cart (Product Detail Page)
+		driver.findElement(By.id("add-to-cart-button")).click();
+
+		// driver.quit();
+	}
+}

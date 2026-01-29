@@ -1,0 +1,19 @@
+package SynchronizationSalenium;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class WorkinWithExplicitWait {
+public static void main(String[] args) {
+	WebDriver driver = new ChromeDriver();
+	driver.manage().window().maximize();
+	driver.get("https://shoppersstack.com/products_page/35");
+	
+	driver.findElement(By.id("Check Delivery")).sendKeys("132103");
+	
+	WebDriver wait = new WebDriver(driver,Duration.ofSeconds(5));
+}
+}

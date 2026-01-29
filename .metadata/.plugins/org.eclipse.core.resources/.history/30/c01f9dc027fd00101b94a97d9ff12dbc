@@ -1,0 +1,7 @@
+package RelativeAboveLocator;
+
+public class WokingWithRelativeAbove {
+public static void main(String[] args) {
+	
+}
+}

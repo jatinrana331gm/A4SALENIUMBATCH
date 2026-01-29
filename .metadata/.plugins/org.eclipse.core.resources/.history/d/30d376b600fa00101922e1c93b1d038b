@@ -1,0 +1,82 @@
+package Revision2;
+
+import java.time.Duration;
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class GempunditTestDropDown {
+
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+
+        // Light implicit wait (backup only)
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
+
+        driver.get("https://www.gempundit.com/");
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        // ---------- Dropdown Handling ----------
+        Select gemstone = new Select(
+                wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("gemstone"))));
+        gemstone.selectByVisibleText("Pearl (Moti)");
+
+        Select caratweight = new Select(
+                wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("caratweight"))));
+        caratweight.selectByValue("7-9");
+
+        Select price = new Select(
+                wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("price"))));
+        price.selectByVisibleText("Rs.50,000 - Rs.100,000");
+
+        // ---------- Search ----------
+        wait.until(ExpectedConditions.elementToBeClickable(
+                By.cssSelector("button.submitfindgems"))).click();
+
+        // ---------- Window Handling ----------
+        String parentId = driver.getWindowHandle();
+
+        wait.until(ExpectedConditions.numberOfWindowsToBe(2));
+
+        Set<String> allIds = driver.getWindowHandles();
+        for (String id : allIds) {
+            if (!id.equals(parentId)) {
+                driver.switchTo().window(id);
+                break;
+            }
+        }
+
+        // ---------- Scroll ----------
+        js.executeScript("window.scrollBy(0,600)");
+
+        // ---------- Popup Handling (FIXED) ----------
+        By closePopup = By.cssSelector("span.closepopup");
+
+        if (driver.findElements(closePopup).size() > 0) {
+            WebElement popupClose = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(closePopup));
+            js.executeScript("arguments[0].click();", popupClose);
+        }
+
+        // ---------- Final Click ----------
+        WebElement culturedPearls = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.xpath("//a[contains(@href,'cultured-pearls')]//span[text()='Cultured Pearls']")));
+
+        js.executeScript("arguments[0].scrollIntoView(true);", culturedPearls);
+        js.executeScript("arguments[0].click();", culturedPearls);
+
+        driver.quit();
+    }
+}

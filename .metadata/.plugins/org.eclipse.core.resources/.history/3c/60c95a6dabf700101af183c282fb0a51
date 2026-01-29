@@ -1,0 +1,35 @@
+package MultipleWindowHandles;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class AssignmentBookingBorder2 {
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://www.district.in/");
+
+		Thread.sleep(2000);
+
+		driver.findElement(By.xpath("(//img[@alt='Border 2'])[1]")).click();
+
+		// 23 Jan, 09:15 AM at INOX World Mark, Sector 65, Gurugram
+		Thread.sleep(2000);
+		driver.findElement(By.xpath(
+				"(//div[text()='09:15 AM']/ancestor::li[@class='MovieSessionsListing_timeblock___GP_o']/descendant::span[text()='LASER'])[1]"))
+				.click();
+
+		// seats selects
+		driver.findElement(By.xpath("//span[contains(@aria-label,'row F')]//label[text()='1']/..")).click();
+		driver.findElement(By.xpath("//span[contains(@aria-label,'row F')]//label[text()='2']/..")).click();
+		driver.findElement(By.xpath("//span[contains(@aria-label,'row F')]//label[text()='3']/..")).click();
+		driver.findElement(By.xpath("//span[contains(@aria-label,'row F')]//label[text()='4']/..")).click();
+		driver.findElement(By.xpath("//span[contains(@aria-label,'row F')]//label[text()='5']/..")).click();
+		driver.findElement(By.xpath("//span[contains(@aria-label,'row F')]//label[text()='6']/..")).click();
+		driver.findElement(By.xpath("//span[contains(@aria-label,'row F')]//label[text()='7']/..")).click();
+		driver.findElement(By.xpath("//span[contains(@aria-label,'row F')]//label[text()='8']/..")).click();
+		driver.findElement(By.xpath("//span[contains(@aria-label,'row F')]//label[text()='9']/..")).click();
+		driver.findElement(By.xpath("//span[contains(@aria-label,'row F')]//label[text()='10']/..")).click();
+	}
+}

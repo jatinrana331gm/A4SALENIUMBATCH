@@ -1,0 +1,55 @@
+package FlipkartTestingAll;
+
+import java.time.Duration;
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Amazon3 {
+	public static void main(String[] args) {
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		
+		driver.get("https://www.amazon.in/");
+		
+		driver.findElement(By.id("twotabsearchtextbox")).sendKeys("iphone",Keys.ENTER);
+		driver.findElement(By.xpath("//span[contains(text() ,'iPhone 16 Pro 12')]")).click();
+		String parentsession = driver.getWindowHandle();
+		Set<String> allsession = driver.getWindowHandles();
+		
+		for(String ids:allsession)
+		{
+			if(!ids.equals(parentsession))
+			{
+				driver.switchTo().window(ids);
+			}
+		}
+		
+		// verify title
+		String title = driver.getTitle();
+		String actualTitle="iPhone 16 Pro 128 GB: 5G Mobile Phone with Camera Control, 4K 120 fps Dolby Vision and a Huge Leap in Battery Life. Works with AirPods; White Titanium";
+		if(title.contains(actualTitle)){
+		    System.out.println("Title PASS");
+		}else{
+		    System.out.println("Title FAIL");
+		}
+		
+		WebElement productTitle = driver.findElement(By.id("productTitle"));
+		String productText=productTitle.getText();
+		System.out.println("Product Title :" + " " + productText);
+		
+		WebElement productPrice = driver.findElement(By.xpath("//span[@id='productTitle']/ancestor::div[@class='centerColAlign']/descendant::span[@class='a-price-whole']"));
+		String productPriceText=productPrice.getText();
+		System.out.println("Product Price :" + " " + productPriceText);
+		
+		System.out.println("===============");
+	
+//		driver.switchTo().window(parentsession);
+     	driver.quit();
+	}
+}
